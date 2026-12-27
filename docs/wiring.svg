@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <rect width="900" height="520" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Motor test stand: wiring</text>
+
+  <!-- power path -->
+  <rect x="30" y="90" width="120" height="60" rx="6" fill="#fff3cd" stroke="#8a6d00" stroke-width="2"/>
+  <text x="90" y="116" text-anchor="middle" fill="#222">Battery</text>
+  <text x="90" y="136" text-anchor="middle" fill="#222">1S LiPo</text>
+
+  <rect x="260" y="90" width="150" height="60" rx="6" fill="#d8ecff" stroke="#1f5f99" stroke-width="2"/>
+  <text x="335" y="114" text-anchor="middle" fill="#222">INA226 module</text>
+  <text x="335" y="134" text-anchor="middle" fill="#222">10 mohm shunt</text>
+
+  <rect x="520" y="90" width="130" height="60" rx="6" fill="#e6e0f8" stroke="#5b3fa0" stroke-width="2"/>
+  <text x="585" y="114" text-anchor="middle" fill="#222">ESC</text>
+  <text x="585" y="134" text-anchor="middle" fill="#222">BLHeli_S / Bluejay</text>
+
+  <rect x="740" y="90" width="120" height="60" rx="6" fill="#e6e0f8" stroke="#5b3fa0" stroke-width="2"/>
+  <text x="800" y="116" text-anchor="middle" fill="#222">Motor</text>
+  <text x="800" y="136" text-anchor="middle" fill="#222">on the load cell</text>
+
+  <line x1="150" y1="108" x2="260" y2="108" stroke="#c0392b" stroke-width="3"/>
+  <text x="205" y="100" text-anchor="middle" fill="#c0392b" font-size="12">battery +</text>
+  <line x1="410" y1="108" x2="520" y2="108" stroke="#c0392b" stroke-width="3"/>
+  <text x="465" y="100" text-anchor="middle" fill="#c0392b" font-size="12">VIN+ to VIN-</text>
+  <line x1="650" y1="120" x2="740" y2="120" stroke="#555" stroke-width="3"/>
+  <text x="695" y="112" text-anchor="middle" fill="#555" font-size="12">3 phase wires</text>
+  <line x1="150" y1="134" x2="520" y2="134" stroke="#222" stroke-width="3" stroke-dasharray="1 0"/>
+  <text x="205" y="158" text-anchor="middle" fill="#222" font-size="12">battery -  (common ground)</text>
+
+  <!-- ESP32 -->
+  <rect x="260" y="270" width="200" height="190" rx="8" fill="#dff5e1" stroke="#2c7a3f" stroke-width="2"/>
+  <text x="360" y="296" text-anchor="middle" font-weight="bold" fill="#222">ESP32-C3 SuperMini</text>
+  <text x="360" y="316" text-anchor="middle" fill="#222" font-size="12">powered over USB only</text>
+  <text x="275" y="346" fill="#222" font-size="13">GPIO4   DShot signal</text>
+  <text x="275" y="366" fill="#222" font-size="13">GPIO5   HX711 DT</text>
+  <text x="275" y="386" fill="#222" font-size="13">GPIO6   HX711 SCK</text>
+  <text x="275" y="406" fill="#222" font-size="13">GPIO7   INA226 SDA</text>
+  <text x="275" y="426" fill="#222" font-size="13">GPIO10  INA226 SCL</text>
+  <text x="275" y="446" fill="#222" font-size="13">GPIO9   BOOT = e-stop</text>
+
+  <!-- links -->
+  <path d="M460 350 H540 V150" fill="none" stroke="#2c7a3f" stroke-width="3"/>
+  <text x="548" y="300" fill="#2c7a3f" font-size="12">signal pad (and GND)</text>
+
+  <path d="M335 270 V150" fill="none" stroke="#1f5f99" stroke-width="3"/>
+  <text x="343" y="215" fill="#1f5f99" font-size="12">I2C, 3.3 V, GND</text>
+
+  <rect x="620" y="300" width="230" height="90" rx="6" fill="#fde2e2" stroke="#a02020" stroke-width="2"/>
+  <text x="735" y="326" text-anchor="middle" fill="#222">HX711 + load cell</text>
+  <text x="735" y="346" text-anchor="middle" fill="#222" font-size="12">3.3 V, GND, DT, SCK</text>
+  <text x="735" y="366" text-anchor="middle" fill="#222" font-size="12">motor mounted on the bar</text>
+  <path d="M460 395 H620" fill="none" stroke="#a02020" stroke-width="3"/>
+  <text x="540" y="415" text-anchor="middle" fill="#a02020" font-size="12">DT, SCK, 3.3 V, GND</text>
+
+  <text x="30" y="500" fill="#a02020" font-weight="bold">Never connect the ESC's VBAT, 5 V or 10 V pins to the ESP32. Common ground only.</text>
+</svg>

@@ -1,0 +1,3 @@
+CONFIG_IDF_TARGET="esp32c3"
+# 1 kHz scheduler tick -> 1 kHz DShot loop
+CONFIG_FREERTOS_HZ=1000

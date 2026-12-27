@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor test stand: flash the firmware</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+  h1 { font-size: 1.6rem; }
+  .warn { background: #fff3cd; border-left: 4px solid #c99700; padding: .6rem 1rem; }
+  code { background: #f2f2f2; padding: 0 .3em; border-radius: 3px; }
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+<h1>Motor test stand: flash the firmware</h1>
+<p>This page flashes the open-source firmware to an <strong>ESP32-C3 SuperMini</strong> straight from your browser. Nothing to install.</p>
+
+<p class="warn"><strong>Before you start:</strong> unplug the battery from the ESC, take the propeller off, and connect only the ESP32 to your computer's USB port.
+The firmware spins a motor once it is running.</p>
+
+<p>
+  <esp-web-install-button manifest="manifest.json">
+    <button slot="activate">Connect and install</button>
+    <span slot="unsupported">This browser cannot flash over USB. Use Chrome or Edge on a computer.</span>
+    <span slot="not-allowed">Flashing needs a secure page (https).</span>
+  </esp-web-install-button>
+</p>
+
+<ol>
+  <li>Use <strong>Chrome or Edge</strong> on Windows, macOS, Linux or ChromeOS. Firefox and Safari do not support USB flashing.</li>
+  <li>Click <em>Connect and install</em> and pick the ESP32-C3 port (it shows as "USB JTAG/serial debug unit").</li>
+  <li>If no port shows up: hold the <strong>BOOT</strong> button, plug in the USB cable, then release it.</li>
+  <li>Close other programs that use the port (the viewer, a serial monitor, the ESC configurator) first.</li>
+  <li>When it says "Installation complete", unplug and plug the board in again.</li>
+</ol>
+
+<p>Then run the PC viewer: <code>python tools/viewer.py COMxx</code>. Setup, wiring and calibration are in the
+<a href="https://github.com/zhuxiazx-max/motor-test-stand#readme">README</a>.</p>
+
+<h2>Wiring</h2>
+<img src="wiring.svg" alt="Wiring diagram">
+
+<p><small>Firmware is GPL-3.0. Source: <a href="https://github.com/zhuxiazx-max/motor-test-stand">github.com/zhuxiazx-max/motor-test-stand</a>.
+Prefer the command line? <code>python -m esptool --chip esp32c3 write-flash 0x0 motor_stand_full.bin</code></small></p>
+</body>
+</html>
