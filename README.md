@@ -8,7 +8,7 @@ The firmware and tools are open source (GPL-3.0). Everything on the stand is off
 
 ![The stand: motor on the load cell bar, HX711, INA226 and the ESP32-C3 on an aluminium profile](docs/stand.jpg)
 
-Wiring: [docs/wiring.svg](docs/wiring.svg). Exploded view of the parts: [docs/stand_exploded.jpg](docs/stand_exploded.jpg).
+Exploded view of the parts: [docs/stand_exploded.jpg](docs/stand_exploded.jpg).
 
 ## What it measures
 
@@ -30,6 +30,8 @@ A test steps the throttle (default 10 to 60 percent, steps of 10, 4 s each), ski
 - The motor and propeller you want to test, a prop guard
 
 ## Wiring
+
+![Wiring: battery, INA226, ESC, motor, ESP32-C3, HX711 and load cell](docs/wiring.png)
 
 | ESP32-C3 | Connects to |
 |---|---|
@@ -100,7 +102,7 @@ main/            stand firmware (ESP-IDF, C)
 hx711_test/      standalone load cell test firmware
 tools/           viewer.py, compare.py, kv_test.py, plot_run.py
 tools/tests/     example results (0802 and 0803 motors, Gemfan props)
-docs/            web flasher page, wiring diagram, prebuilt firmware image
+docs/            web flasher page, wiring picture, prebuilt firmware image
 ```
 
 ## Example results
