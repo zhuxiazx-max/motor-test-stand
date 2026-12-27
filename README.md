@@ -29,6 +29,16 @@ A test steps the throttle (default 10 to 60 percent, steps of 10, 4 s each), ski
 - A BLHeli_S / Bluejay ESC that supports bidirectional DShot, 1S battery
 - The motor and propeller you want to test, a prop guard
 
+### Bigger motors, more cells
+
+- **2S or more:** the stand itself stays the same. Pair it with an ESC rated for the battery voltage (and the motor's current). Run `vscale` against a multimeter again at the new voltage, and keep the ESC's battery pads off the ESP32.
+- **Very powerful motors:** swap the load cell for a bigger one (for example 3 to 5 kg, same HX711 board), re-do **Tare** and **Cal** with a known weight, and keep the thrust-to-cell lever ratio in mind.
+- **Current range:** an INA226 with a 10 mohm shunt reads up to about 8 A. Above that, use a lower-value shunt and set it with `shunt <mohm>`. The overcurrent trip (`ilimit`, default 7 A) and the 30 percent throttle cap (`max`) are conservative defaults, raise them deliberately.
+
+### Where to get the boards
+
+PCBWay sells the PCB modules used here (ESP32-C3, HX711, INA226): <https://www.pcbway.com/project/gifts.html>. The ESC is the one part you buy elsewhere.
+
 ## Wiring
 
 ![Wiring: battery, INA226, ESC, motor, ESP32-C3, HX711 and load cell](docs/wiring.png)
