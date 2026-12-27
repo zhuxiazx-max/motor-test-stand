@@ -112,6 +112,7 @@ main/            stand firmware (ESP-IDF, C)
 hx711_test/      standalone load cell test firmware
 tools/           viewer.py, compare.py, kv_test.py, plot_run.py
 tools/tests/     example results (0802 and 0803 motors, Gemfan props)
+cad/             enclosure (STL, 3D print)
 docs/            web flasher page, wiring picture, prebuilt firmware image
 ```
 
