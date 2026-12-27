@@ -6,7 +6,7 @@ The firmware and tools are open source (GPL-3.0). Everything on the stand is off
 
 **Flash the firmware from your browser:** <https://zhuxiazx-max.github.io/motor-test-stand/>
 
-![The stand: motor on the load cell bar, HX711, INA226 and the ESP32-C3 on an aluminium profile](docs/stand.jpg)
+![The stand: motor on the load cell bar, HX711, INA226 and the ESP32-C3 in a 3D-printed enclosure](docs/stand.jpg)
 
 Exploded view of the parts: [docs/stand_exploded.jpg](docs/stand_exploded.jpg).
 
