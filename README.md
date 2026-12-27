@@ -37,7 +37,10 @@ A test steps the throttle (default 10 to 60 percent, steps of 10, 4 s each), ski
 
 ### Where to get the boards
 
-PCBWay sells the PCB modules used here (ESP32-C3, HX711, INA226): <https://www.pcbway.com/project/gifts.html>. The ESC is the one part you buy elsewhere.
+- ESP32-C3 SuperMini: [PCBWay store](https://www.pcbway.com/project/gifts_detail/ESP32_C3_SuperMini_Development_Board_with_4MB_Flash_memory_with_pin_headers_alr_6e8629d8.html)
+- HX711 amplifier: [PCBWay store](https://www.pcbway.com/project/gifts_detail/HX711_module_24_bit_precision_AD_module_pressure_sensor.html)
+- The INA226 module, the load cell and the ESC are not in the PCBWay store (checked when this was written), buy them elsewhere.
+- The enclosure in `cad/` can be 3D printed, for example at [PCBWay](https://www.pcbway.com/rapid-prototyping/3d-printing/).
 
 ## Wiring
 
@@ -122,4 +125,5 @@ docs/            web flasher page, wiring picture, prebuilt firmware image
 
 ## License and credits
 
-GPL-3.0, see `LICENSE` and `CREDITS.md` (the ESC passthrough follows Betaflight's `serial_4way`).
+- Firmware and tools (`main/`, `hx711_test/`, `tools/`): GPL-3.0, see `LICENSE` and `CREDITS.md` (the ESC passthrough follows Betaflight's `serial_4way`).
+- Enclosure and pictures (`cad/`, `docs/*.jpg`, `docs/wiring.png`): CC BY-SA 4.0, see `cad/LICENSE.md`.
