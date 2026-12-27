@@ -6,7 +6,9 @@ The firmware and tools are open source (GPL-3.0). Everything on the stand is off
 
 **Flash the firmware from your browser:** <https://zhuxiazx-max.github.io/motor-test-stand/>
 
-![wiring](docs/wiring.svg)
+![The stand: motor on the load cell bar, HX711, INA226 and the ESP32-C3 on an aluminium profile](docs/stand.jpg)
+
+Wiring: [docs/wiring.svg](docs/wiring.svg). Exploded view of the parts: [docs/stand_exploded.jpg](docs/stand_exploded.jpg).
 
 ## What it measures
 
@@ -60,8 +62,10 @@ Close anything else that holds the port first.
 
 ```
 pip install pyserial numpy matplotlib
-python tools/viewer.py COMxx
+python tools/viewer.py
 ```
+
+The viewer finds the ESP32-C3 on its own. If several boards are plugged in (or none), a small window lets you choose or wait. You can still pass a port by hand: `python tools/viewer.py COM5`.
 
 (The viewer uses Tkinter, which ships with Python on Windows and macOS. On Linux install `python3-tk`.)
 
