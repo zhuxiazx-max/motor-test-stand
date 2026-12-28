@@ -73,6 +73,8 @@ A test steps the throttle (default 10 to 60 percent, steps of 10, 4 s each), ski
 
 Close anything else that holds the port first.
 
+**After flashing, calibrate the load cell.** Flashing (especially with "erase") wipes the saved tare and calibration, so thrust reads 0 g until you press **Tare** (nothing on the cell) and **Cal** (a known weight in grams) in the viewer. The `raw` value should change when you press on the cell. If it stays frozen, check the HX711 wiring.
+
 ## PC viewer
 
 You need Python 3.10 or newer from [python.org](https://www.python.org/downloads/). On Windows tick **Add python.exe to PATH** in the installer (Tkinter is included). The tools need three packages, listed in `requirements.txt`. From the repository folder:
