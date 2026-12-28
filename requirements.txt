@@ -1,0 +1,6 @@
+# PC tools (tools/viewer.py, compare.py, kv_test.py, plot_run.py)
+# Install with:  python -m pip install -r requirements.txt
+# Note: the package is "pyserial". Do NOT install the unrelated package named "serial".
+pyserial>=3.5
+numpy
+matplotlib

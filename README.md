@@ -75,14 +75,20 @@ Close anything else that holds the port first.
 
 ## PC viewer
 
+You need Python 3.10 or newer from [python.org](https://www.python.org/downloads/). On Windows tick **Add python.exe to PATH** in the installer (Tkinter is included). The tools need three packages, listed in `requirements.txt`. From the repository folder:
+
 ```
-pip install pyserial numpy matplotlib
+python -m pip install -r requirements.txt
 python tools/viewer.py
 ```
 
-The viewer finds the ESP32-C3 on its own. If several boards are plugged in (or none), a small window lets you choose or wait. You can still pass a port by hand: `python tools/viewer.py COM5`.
+- Use `python -m pip`, not plain `pip`: on Windows, `pip` can belong to a different Python than `python`.
+- The package is **pyserial**. Do not install the unrelated package called `serial`: it installs without an error but breaks `import serial`. If you did, run `python -m pip uninstall serial` and then install `pyserial` again.
+- If the install fails with a long build error on a very new Python (for example 3.14), install Python 3.12 or 3.13 and use that.
+- On Linux also install Tkinter: `sudo apt install python3-tk`.
+- "Could not open port" or "access denied": another program holds the port (a serial monitor, the ESP-IDF monitor, another viewer, the ESC configurator). Close it.
 
-(The viewer uses Tkinter, which ships with Python on Windows and macOS. On Linux install `python3-tk`.)
+The viewer finds the ESP32-C3 on its own. If several boards are plugged in (or none), a small window lets you choose or wait. You can still pass a port by hand: `python tools/viewer.py COM5`.
 
 - STOP button or the space bar stops the motor at once. The BOOT button on the board does the same. The viewer sends a heartbeat five times a second, and the firmware ramps the throttle to zero if it goes quiet for 1.5 s.
 - **Tare** with nothing on the cell. **Cal** with a known weight in grams.

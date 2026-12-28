@@ -1,6 +1,6 @@
 """Live viewer + one-button motor test for the motor stand, over USB serial.
 
-    pip install pyserial matplotlib
+    python -m pip install -r requirements.txt
     python viewer.py                 # finds the board by itself (or: python viewer.py COM11)
 
 Live readouts and plots (Tkinter window), Tare / Cal / STOP, a command box, RUN TEST and KV TEST:
@@ -15,11 +15,18 @@ import time
 import subprocess
 import threading
 import collections
-import numpy as np
-import serial
-import tkinter as tk
+try:
+    import numpy as np
+    import serial
+    import tkinter as tk
+    import matplotlib
+except ImportError as e:
+    sys.exit("Missing Python package: %s\n\nInstall everything with:\n    python -m pip install -r requirements.txt\n"
+             "(the serial package must be 'pyserial', not 'serial'; Tkinter comes with the python.org installer, "
+             "on Linux: sudo apt install python3-tk)" % e.name)
+if not hasattr(serial, "Serial"):
+    sys.exit("The wrong 'serial' package is installed.\nFix:  python -m pip uninstall serial   then   python -m pip install pyserial")
 from tkinter import ttk, messagebox
-import matplotlib
 matplotlib.use("TkAgg")
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
