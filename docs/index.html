@@ -36,8 +36,14 @@ The firmware spins a motor once it is running.</p>
   <li>When it says "Installation complete", unplug and plug the board in again.</li>
 </ol>
 
-<p>Then run the PC viewer: <code>python tools/viewer.py</code> (it finds the board by itself). Setup, wiring and calibration are in the
-<a href="https://github.com/zhuxiazx-max/motor-test-stand#readme">README</a>.</p>
+<h2>After flashing</h2>
+<ol>
+  <li>Install <a href="https://www.python.org/downloads/">Python 3.10 or newer</a> (on Windows tick <em>Add python.exe to PATH</em>).</li>
+  <li>Download the <a href="https://github.com/zhuxiazx-max/motor-test-stand/archive/refs/heads/main.zip">project</a>, unzip it, and in that folder run <code>python -m pip install -r requirements.txt</code>.</li>
+  <li>Run <code>python tools/viewer.py</code>. It finds the board by itself.</li>
+  <li><strong>Calibrate:</strong> press <em>Tare</em> with nothing on the load cell, then <em>Cal</em> with a known weight. Flashing wipes the saved calibration, so thrust reads 0 g until you do this.</li>
+</ol>
+<p>Wiring, safety and bigger-motor notes are in the <a href="https://github.com/zhuxiazx-max/motor-test-stand#readme">README</a>.</p>
 
 <img src="stand.jpg" alt="The motor test stand: motor on the load cell, HX711, INA226 and ESP32-C3">
 
