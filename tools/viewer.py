@@ -135,7 +135,8 @@ logf = open(os.path.join(HERE, logname), "w", buffering=1)
 header = []
 data = collections.defaultdict(lambda: collections.deque(maxlen=WINDOW))
 latest = {}
-messages = collections.deque(maxlen=4)
+messages = collections.deque(maxlen=500)     # firmware "#" lines, shown in a scrollable box
+msg_total = [0]                              # lines ever received (the box shows the ones it has not drawn yet)
 lock = threading.Lock()
 running = True
 last_h = [0.0]
@@ -199,6 +200,7 @@ def reader():
             if line.startswith("#"):
                 with lock:
                     messages.append(line)
+                    msg_total[0] += 1
                 if line.startswith(("# sweep aborted", "# WATCHDOG", "# OVERCURRENT", "# ESTOP")):
                     test["why"] = line
                 if line.startswith("# sweep done"):
@@ -991,8 +993,17 @@ for i, (key, name, unit, fmt) in enumerate(CARDS):
 
 status = label(main, "", 10, C["accent"])
 status.pack(side="bottom", fill="x", padx=20, pady=(0, 6))
-msgs = tk.Label(main, text="", bg=C["bg"], fg=C["muted"], font=("Consolas", 8), anchor="w", justify="left")
-msgs.pack(side="bottom", fill="x", padx=20, pady=(0, 2))
+msg_frame = tk.Frame(main, bg=C["bg"])
+msg_frame.pack(side="bottom", fill="x", padx=20, pady=(0, 2))
+msgs = tk.Text(msg_frame, height=6, wrap="none", bg=C["bg"], fg=C["muted"], font=("Consolas", 8), relief="flat",
+               highlightthickness=0, state="disabled")
+msg_sy = tk.Scrollbar(msg_frame, orient="vertical", command=msgs.yview)
+msg_sx = tk.Scrollbar(msg_frame, orient="horizontal", command=msgs.xview)
+msgs.config(yscrollcommand=msg_sy.set, xscrollcommand=msg_sx.set)
+msg_sy.pack(side="right", fill="y")
+msg_sx.pack(side="bottom", fill="x")
+msgs.pack(side="left", fill="x", expand=True)
+msg_drawn = [0]                                   # how many of msg_total are already in the box
 
 fig = Figure(figsize=(8, 5), dpi=100, facecolor=C["bg"])
 canvas = FigureCanvasTkAgg(fig, master=main)
@@ -1036,6 +1047,7 @@ def refresh():
         ensure_axes()
         vals = dict(latest)
         msg_lines = list(messages)
+        total = msg_total[0]
     if vals.get("power_w", 0.0) >= 0.5 and vals.get("thrust_g", 0.0) > 0:
         vals["eff"] = vals["thrust_g"] / vals["power_w"]
     have_ina = vals.get("voltage_v", 0) > 0
@@ -1071,7 +1083,17 @@ def refresh():
     status.config(text=st if link["up"] else "ESP disconnected - reconnecting...",
                   fg=C["warn"] if any(w in st for w in ("must be", "STOPPED", "lost", "Not armed", "No data"))
                   else C["accent"])
-    msgs.config(text="\n".join(reversed(msg_lines)) + f"\nlogging to {logname}")      # newest message on top
+    new = total - msg_drawn[0]
+    if new > 0:                               # append only the new lines; keep the view where the user scrolled it
+        at_end = msgs.yview()[1] >= 0.999
+        msgs.config(state="normal")
+        msgs.insert("end", "\n".join(msg_lines[-min(new, len(msg_lines)):]) + "\n")
+        if int(msgs.index("end-1c").split(".")[0]) > 600:      # keep the box small
+            msgs.delete("1.0", "100.0")
+        msgs.config(state="disabled")
+        if at_end:
+            msgs.see("end")
+        msg_drawn[0] = total
     canvas.draw_idle()
     root.after(100, refresh)
 
