@@ -23,7 +23,7 @@ The firmware and tools are open source (GPL-3.0). Everything on the stand is off
 </tr>
 </table>
 
-The motor sits on a printed mount bolted to the free end of the 1 kg load cell bar. The other end of the bar is fixed to the 3D-printed enclosure. The ESP32-C3 (its USB-C port is the opening at the back) and the HX711 are inside it, and the ESC and the INA226 are stuck on with double-sided tape. See the [exploded view](#mechanical-parts-and-drawings).
+The motor sits on a printed mount bolted to the free end of the 1 kg load cell bar. The other end of the bar is fixed to the 3D-printed enclosure. The ESP32-C3 (its USB-C port is the opening at the back) and the HX711 are inside it, and the ESC and the INA226 sit on top. All four boards are fixed with VHB double-sided tape, which keeps the build fast and flexible. See the [exploded view](#mechanical-parts-and-drawings).
 
 More views: [render from above](docs/render_top.jpg), [render from the side](docs/render_side.jpg), [exploded view](docs/stand_exploded.jpg).
 
@@ -88,6 +88,8 @@ The assembly animation is at the top of this page ([full video](docs/assembly.mp
 ![Side and top views with the main dimensions](docs/cad_drawing_views.png)
 
 ### 3D printing the enclosure
+
+For speed and flexibility the boards are fixed with VHB double-sided tape, with no screws or standoffs. If you use different hardware (a different ESC, for example), you are welcome to design your own enclosure. The STL here is the one I used, and the drawing above has the dimensions to start from.
 
 The enclosure is [`cad/enclosure.stl`](cad/enclosure.stl) ([direct download](https://github.com/zhuxiazx-max/motor-test-stand/raw/main/cad/enclosure.stl)). The motor mount (item 4 in the parts list, the white part in the photos) is a separate printed part, and its file is not in this repo yet. If you print at PCBWay, upload the STL from here.
 
