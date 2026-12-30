@@ -43,7 +43,7 @@ A test steps the throttle (default 10 to 60 percent, steps of 10, 4 s each), ski
 - ESP32-C3 SuperMini (flashed over its USB port)
 - Load cell (bar type, 1 kg) and an HX711 board
 - INA226 module with a 10 mohm shunt (the code searches I2C addresses 0x40 to 0x4F)
-- A BLHeli_S / Bluejay ESC that supports bidirectional DShot, 1S battery
+- An ESC with firmware that supports **bidirectional DShot** (see below), 1S battery
 - The motor and propeller you want to test, a prop guard
 
 ### Bigger motors, more cells
@@ -51,6 +51,17 @@ A test steps the throttle (default 10 to 60 percent, steps of 10, 4 s each), ski
 - **2S or more:** the stand itself stays the same. Pair it with an ESC rated for the battery voltage (and the motor's current). Run `vscale` against a multimeter again at the new voltage, and keep the ESC's battery pads off the ESP32.
 - **Very powerful motors:** swap the load cell for a bigger one (for example 3 to 5 kg, same HX711 board), re-do **Tare** and **Cal** with a known weight, and keep the thrust-to-cell lever ratio in mind.
 - **Current range:** an INA226 with a 10 mohm shunt reads up to about 8 A. Above that, use a lower-value shunt and set it with `shunt <mohm>`. The overcurrent trip (`ilimit`, default 7 A) and the 30 percent throttle cap (`max`) are conservative defaults, raise them deliberately.
+
+### ESC firmware: bidirectional DShot is required for RPM
+
+The RPM reading comes from bidirectional DShot, so the ESC firmware has to support it. Not every ESC does out of the box:
+
+- **BLHeli_S hardware:** flash **Bluejay**. Stock BLHeli_S firmware does not support bidirectional DShot. I tested with Bluejay 0.17 on a HAKRC 10Ax4.
+- **BLHeli_32:** needs version 32.7 or newer.
+- **AM32:** supports it in recent versions (not tested here).
+- **ESC with DShot but no bidirectional support:** the motor can still be driven with plain DShot (`bidir 0`), but RPM stays at 0. Thrust, current and power still work.
+
+Check it in the viewer: the Telemetry tile should read close to 100 % with the motor stopped. After flashing or changing the ESC firmware, power-cycle the ESC (unplug and replug the battery).
 
 ### Mechanical parts and drawings
 
