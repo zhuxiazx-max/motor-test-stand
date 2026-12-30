@@ -1,4 +1,4 @@
-# Motor test stand
+# Mini motor test stand
 
 A DIY thrust stand for tiny FPV motors (0802, 0803, 1S whoops). An ESP32-C3 reads a load cell (thrust), an INA226 (voltage, current, power) and the ESC's bidirectional DShot telemetry (RPM). A PC program shows live values, runs one-button throttle sweeps and compares tests.
 
