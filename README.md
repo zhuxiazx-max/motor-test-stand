@@ -96,6 +96,18 @@ The enclosure is [`cad/enclosure.stl`](cad/enclosure.stl) ([direct download](htt
 - The INA226 module, the load cell and the ESC are not in the PCBWay store (checked when this was written), buy them elsewhere.
 - The enclosure in `cad/` can be 3D printed, for example at [PCBWay](https://www.pcbway.com/rapid-prototyping/3d-printing/).
 
+**AliExpress links** (the parts I used or tested; these are affiliate links, so I may earn a small commission if you buy through them, at no extra cost to you):
+
+| Part | Link |
+|---|---|
+| INA226 module | [AliExpress](https://s.click.aliexpress.com/e/_c3Dm0v76) |
+| Load cells and HX711 | [AliExpress](https://s.click.aliexpress.com/e/_c2QajHqC) |
+| ESP32-C3 SuperMini | [AliExpress](https://s.click.aliexpress.com/e/_c3jzBNNe) |
+| Motor 0803II 25000KV | [AliExpress](https://s.click.aliexpress.com/e/_c3vC5wZE) |
+| Motor 0802II 27000KV | [AliExpress](https://s.click.aliexpress.com/e/_c4l0AR1A) |
+
+Check the listing before you order: pick the 1 kg bar load cell (80 x 12.7 mm) and the INA226 board with the 10 mohm shunt, as in the parts list.
+
 ## Wiring
 
 ![Wiring: battery, INA226, ESC, motor, ESP32-C3, HX711 and load cell](docs/wiring.png)
