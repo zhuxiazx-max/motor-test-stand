@@ -6,9 +6,22 @@ The firmware and tools are open source (GPL-3.0). Everything on the stand is off
 
 **Flash the firmware from your browser:** <https://zhuxiazx-max.github.io/motor-test-stand/>
 
-![The stand: motor on the load cell bar, HX711, INA226 and the ESP32-C3 in a 3D-printed enclosure](docs/stand.jpg)
+![The built stand: motor and prop on the 1 kg load cell, HAKRC ESC on top, everything else inside the printed enclosure](docs/photo_side.jpg)
 
-Exploded view of the parts: [docs/stand_exploded.jpg](docs/stand_exploded.jpg).
+<table>
+<tr>
+<td><img src="docs/photo_top.jpg" alt="Top view: motor on the load cell, ESC, INA226 and the signal and power connectors"></td>
+<td><img src="docs/photo_front.jpg" alt="Rear view: ESC connectors and the USB-C port in the enclosure"></td>
+</tr>
+<tr>
+<td><img src="docs/photo_loadcell.jpg" alt="Close-up: printed motor mount bolted to the 1 kg load cell"></td>
+<td><img src="docs/render_angle.jpg" alt="Render of the stand from above"></td>
+</tr>
+</table>
+
+The motor sits on a printed mount bolted to the free end of the 1 kg load cell bar. The other end of the bar is fixed to the 3D-printed enclosure. The ESP32-C3 (its USB-C port is the opening at the back) and the HX711 are inside it, and the ESC and the INA226 are stuck on with double-sided tape. See the [exploded view](#mechanical-parts-and-drawings).
+
+More views: [render from above](docs/render_top.jpg), [render from the side](docs/render_side.jpg), [exploded view](docs/stand_exploded.jpg).
 
 ## What it measures
 
@@ -34,6 +47,47 @@ A test steps the throttle (default 10 to 60 percent, steps of 10, 4 s each), ski
 - **2S or more:** the stand itself stays the same. Pair it with an ESC rated for the battery voltage (and the motor's current). Run `vscale` against a multimeter again at the new voltage, and keep the ESC's battery pads off the ESP32.
 - **Very powerful motors:** swap the load cell for a bigger one (for example 3 to 5 kg, same HX711 board), re-do **Tare** and **Cal** with a known weight, and keep the thrust-to-cell lever ratio in mind.
 - **Current range:** an INA226 with a 10 mohm shunt reads up to about 8 A. Above that, use a lower-value shunt and set it with `shunt <mohm>`. The overcurrent trip (`ilimit`, default 7 A) and the 30 percent throttle cap (`max`) are conservative defaults, raise them deliberately.
+
+### Mechanical parts and drawings
+
+The whole stand is modelled in SolidWorks. The drawing sheet is in [cad/assembly_drawing.pdf](cad/assembly_drawing.pdf).
+
+**Assembly animation** (click for the full video, [docs/assembly.mp4](docs/assembly.mp4)):
+
+[![Animation: the parts fly in and the stand assembles](docs/assembly.gif)](docs/assembly.mp4)
+
+**Exploded view** (numbers match the parts list):
+
+![Exploded view of the stand, parts numbered 1 to 16](docs/cad_exploded_view.png)
+
+**Parts list:**
+
+| # | Part | Qty |
+|---|---|---|
+| 1 | Load cell, 1 kg, 80 x 12.7 mm bar | 1 |
+| 2 | Button-head screw M5 x 10 mm (ISO 7380) | 2 |
+| 3 | Motor (modelled: 0802, 25000KV) | 1 |
+| 4 | Motor connector (printed motor mount) | 1 |
+| 5 | M4 screw | 2 |
+| 6 | M1.4 screw | 3 |
+| 7 | ESP32-C3 SuperMini | 1 |
+| 8 | HAKRC 10Ax4 ESC | 1 |
+| 9 | INA226 module, 27 x 20 mm | 1 |
+| 10 | VHB double-sided tape | 1 |
+| 11 | Enclosure (3D printed, `cad/enclosure.stl`) | 1 |
+| 12, 13, 14 | VHB double-sided tape (three more pieces) | 3 |
+| 15 | HX711 board | 1 |
+| 16 | Propeller, 2 inch, 3 blades | 1 |
+
+![The parts list exactly as it is on the drawing](docs/cad_bom.png)
+
+**Drawing views** (side and top, in millimetres): 100.6 long, 41.9 wide, 65.78 high with the motor and propeller.
+
+![Side and top views with the main dimensions](docs/cad_drawing_views.png)
+
+### 3D printing the enclosure
+
+The enclosure is [`cad/enclosure.stl`](cad/enclosure.stl) ([direct download](https://github.com/zhuxiazx-max/motor-test-stand/raw/main/cad/enclosure.stl)). The motor mount (item 4 in the parts list, the white part in the photos) is a separate printed part, and its file is not in this repo yet. If you print at PCBWay, upload the STL from here.
 
 ### Where to get the boards
 
@@ -92,6 +146,10 @@ python tools/viewer.py
 
 The viewer finds the ESP32-C3 on its own. If several boards are plugged in (or none), a small window lets you choose or wait. You can still pass a port by hand: `python tools/viewer.py COM5`.
 
+![The viewer: dark window, eight live readout tiles, thrust and speed plots, controls on the left](docs/viewer.png)
+
+**The interface in a few words:** a dark window with eight live tiles on top (thrust, rpm, throttle, volts, amps, watts, g/W, telemetry), two scrolling plots, and a left column with a big STOP button, throttle slider, Tare/Cal, limits and the test buttons. A scrollable box at the bottom shows the board's messages.
+
 - STOP button or the space bar stops the motor at once. The BOOT button on the board does the same. The viewer sends a heartbeat five times a second, and the firmware ramps the throttle to zero if it goes quiet for 1.5 s.
 - **Tare** with nothing on the cell. **Cal** with a known weight in grams.
 - Set the pole count (`POLES` at the top of `viewer.py`, default 12 magnets) for your motor, or RPM will be wrong.
@@ -123,8 +181,8 @@ main/            stand firmware (ESP-IDF, C)
 hx711_test/      standalone load cell test firmware
 tools/           viewer.py, compare.py, kv_test.py, plot_run.py
 tools/tests/     example results (0802 and 0803 motors, Gemfan props)
-cad/             enclosure (STL, 3D print)
-docs/            web flasher page, wiring picture, prebuilt firmware image
+cad/             enclosure (STL, 3D print), assembly drawing (PDF)
+docs/            web flasher page, photos, renders, drawings, assembly animation, wiring picture, prebuilt firmware image
 ```
 
 ## Example results
@@ -134,4 +192,4 @@ docs/            web flasher page, wiring picture, prebuilt firmware image
 ## License and credits
 
 - Firmware and tools (`main/`, `hx711_test/`, `tools/`): GPL-3.0, see `LICENSE` and `CREDITS.md` (the ESC passthrough follows Betaflight's `serial_4way`).
-- Enclosure and pictures (`cad/`, `docs/*.jpg`, `docs/wiring.png`): CC BY-SA 4.0, see `cad/LICENSE.md`.
+- Enclosure, drawings and pictures (`cad/`, `docs/*.jpg`, `docs/*.png`, `docs/assembly.*`): CC BY-SA 4.0, see `cad/LICENSE.md`. The 3D models of the bought parts in the drawing (ESC, boards, load cell, motor, prop) are simplified stand-ins, not the manufacturers' files.
