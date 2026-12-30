@@ -4,6 +4,10 @@ A DIY thrust stand for tiny FPV motors (0802, 0803, 1S whoops). An ESP32-C3 read
 
 The firmware and tools are open source (GPL-3.0). Everything on the stand is off the shelf.
 
+[![Animation: the parts fly in and the stand assembles](docs/assembly.gif)](docs/assembly.mp4)
+
+![The viewer: dark window, eight live readout tiles, thrust and speed plots, controls on the left](docs/viewer.png)
+
 **Flash the firmware from your browser:** <https://zhuxiazx-max.github.io/motor-test-stand/>
 
 ![The built stand: motor and prop on the 1 kg load cell, HAKRC ESC on top, everything else inside the printed enclosure](docs/photo_side.jpg)
@@ -52,9 +56,7 @@ A test steps the throttle (default 10 to 60 percent, steps of 10, 4 s each), ski
 
 The whole stand is modelled in SolidWorks. The drawing sheet is in [cad/assembly_drawing.pdf](cad/assembly_drawing.pdf).
 
-**Assembly animation** (click for the full video, [docs/assembly.mp4](docs/assembly.mp4)):
-
-[![Animation: the parts fly in and the stand assembles](docs/assembly.gif)](docs/assembly.mp4)
+The assembly animation is at the top of this page ([full video](docs/assembly.mp4)).
 
 **Exploded view** (numbers match the parts list):
 
@@ -158,9 +160,7 @@ python tools/viewer.py
 
 The viewer finds the ESP32-C3 on its own. If several boards are plugged in (or none), a small window lets you choose or wait. You can still pass a port by hand: `python tools/viewer.py COM5`.
 
-![The viewer: dark window, eight live readout tiles, thrust and speed plots, controls on the left](docs/viewer.png)
-
-**The interface in a few words:** a dark window with eight live tiles on top (thrust, rpm, throttle, volts, amps, watts, g/W, telemetry), two scrolling plots, and a left column with a big STOP button, throttle slider, Tare/Cal, limits and the test buttons. A scrollable box at the bottom shows the board's messages.
+**The interface in a few words** (screenshot at the top of this page): a dark window with eight live tiles on top (thrust, rpm, throttle, volts, amps, watts, g/W, telemetry), two scrolling plots, and a left column with a big STOP button, throttle slider, Tare/Cal, limits and the test buttons. A scrollable box at the bottom shows the board's messages.
 
 - STOP button or the space bar stops the motor at once. The BOOT button on the board does the same. The viewer sends a heartbeat five times a second, and the firmware ramps the throttle to zero if it goes quiet for 1.5 s.
 - **Tare** with nothing on the cell. **Cal** with a known weight in grams.
