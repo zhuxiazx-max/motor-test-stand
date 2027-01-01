@@ -41,9 +41,9 @@ The firmware spins a motor once it is running.</p>
 
 <h2>After flashing</h2>
 <ol>
-  <li>Install <a href="https://www.python.org/downloads/">Python 3.10 or newer</a> (on Windows tick <em>Add python.exe to PATH</em>).</li>
-  <li>Download the <a href="https://github.com/zhuxiazx-max/motor-test-stand/archive/refs/heads/main.zip">project</a>, unzip it, and in that folder run <code>python -m pip install -r requirements.txt</code>.</li>
-  <li>Run <code>python tools/viewer.py</code>. It finds the board by itself.</li>
+  <li>Install <a href="https://www.python.org/downloads/">Python 3.12 or newer</a> (on Windows tick <em>Add python.exe to PATH</em>).</li>
+  <li>Download the <a href="https://github.com/zhuxiazx-max/motor-test-stand/archive/refs/heads/main.zip">project</a>, unzip it, open the folder that contains <code>requirements.txt</code>, click its address bar, type <code>cmd</code> and press Enter. In the window that opens run <code>python -m pip install -r requirements.txt</code>.</li>
+  <li>Run <code>python tools/viewer.py</code>. It finds the board by itself. <a href="https://github.com/zhuxiazx-max/motor-test-stand#pc-viewer-open-it-and-use-it">Step-by-step guide, what every button does, and fixes if it does not start</a>.</li>
   <li><strong>Calibrate:</strong> press <em>Tare</em> with nothing on the load cell, then <em>Cal</em> with a known weight. Flashing wipes the saved calibration, so thrust reads 0 g until you do this.</li>
 </ol>
 <p>Wiring, safety and bigger-motor notes are in the <a href="https://github.com/zhuxiazx-max/motor-test-stand#readme">README</a>.</p>
@@ -51,7 +51,7 @@ The firmware spins a motor once it is running.</p>
 <img src="photo_side.jpg" alt="The built stand: motor on the load cell, ESC on top, electronics in the printed enclosure">
 
 <h2>The viewer</h2>
-<p>A dark window with eight live tiles (thrust, rpm, throttle, volts, amps, watts, g/W, telemetry), two live plots, and a left column with STOP, throttle, Tare/Cal and the test buttons.</p>
+<p>The PC program that shows the readings, drives the motor, runs the automatic tests and saves the results. A dark window with eight live tiles (thrust, rpm, throttle, volts, amps, watts, g/W, telemetry), two live plots, and a left column with STOP, throttle, Tare/Cal and the test buttons. <a href="https://github.com/zhuxiazx-max/motor-test-stand#pc-viewer-open-it-and-use-it">How to open it and use it</a>.</p>
 
 <h2>Build it</h2>
 <p>Parts list, exploded view and drawings are in the <a href="https://github.com/zhuxiazx-max/motor-test-stand#mechanical-parts-and-drawings">README</a>. The enclosure is <a href="https://github.com/zhuxiazx-max/motor-test-stand/raw/main/cad/enclosure.stl">enclosure.stl</a> (3D print).</p>

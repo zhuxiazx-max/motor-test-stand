@@ -6,7 +6,9 @@ The firmware and tools are open source (GPL-3.0). Everything on the stand is off
 
 [![Animation: the parts fly in and the stand assembles](docs/assembly.gif)](docs/assembly.mp4)
 
-![The viewer: dark window, eight live readout tiles, thrust and speed plots, controls on the left](docs/viewer.png)
+![The viewer: dark window, eight live readout tiles, thrust and speed controls on the left](docs/viewer.png)
+
+This is the **viewer**, the PC program that shows the readings, drives the motor and runs the tests. [How to open it and use it](#pc-viewer-open-it-and-use-it).
 
 **Flash the firmware from your browser:** <https://zhuxiazx-max.github.io/motor-test-stand/>
 
@@ -36,7 +38,7 @@ More views: [render from above](docs/render_top.jpg), [render from the side](doc
 | Voltage, current, power | INA226 with a 10 mohm shunt, in series with the battery |
 | Efficiency (g/W) | computed |
 
-A test steps the throttle (default 10 to 60 percent, steps of 10, 4 s each), skips the first 1.5 s of every step, subtracts the zero thrust, and saves a JSON and a PNG in `tools/tests/`.
+A test steps the throttle (steps of 5, 10 or 20 percent up to the top throttle you set, 4 s each), skips the first 1.5 s of every step, subtracts the zero thrust, and saves a JSON and a PNG in `tools/tests/`.
 
 ## Parts
 
@@ -156,32 +158,88 @@ Close anything else that holds the port first.
 
 **After flashing, calibrate the load cell.** Flashing (especially with "erase") wipes the saved tare and calibration, so thrust reads 0 g until you press **Tare** (nothing on the cell) and **Cal** (a known weight in grams) in the viewer. The `raw` value should change when you press on the cell. If it stays frozen, check the HX711 wiring.
 
-## PC viewer
+## PC viewer: open it and use it
 
-You need Python 3.10 or newer from [python.org](https://www.python.org/downloads/). On Windows tick **Add python.exe to PATH** in the installer (Tkinter is included). The tools need three packages, listed in `requirements.txt`. From the repository folder:
+The viewer is the program in the screenshot at the top of this page. It runs on your PC and talks to the stand over the USB cable. It shows the live readings, drives the motor, runs the automatic tests and saves the results. It is a Python script, so there is no .exe to install.
 
-```
-python -m pip install -r requirements.txt
-python tools/viewer.py
-```
+### Open it (Windows)
 
-- Use `python -m pip`, not plain `pip`: on Windows, `pip` can belong to a different Python than `python`.
-- The package is **pyserial**. Do not install the unrelated package called `serial`: it installs without an error but breaks `import serial`. If you did, run `python -m pip uninstall serial` and then install `pyserial` again.
-- If the install fails with a long build error on a very new Python (for example 3.14), install Python 3.12 or 3.13 and use that.
-- On Linux also install Tkinter: `sudo apt install python3-tk`.
-- "Could not open port" or "access denied": another program holds the port (a serial monitor, the ESP-IDF monitor, another viewer, the ESC configurator). Close it.
+**First time only:**
 
-The viewer finds the ESP32-C3 on its own. If several boards are plugged in (or none), a small window lets you choose or wait. You can still pass a port by hand: `python tools/viewer.py COM5`.
+1. Flash the board (see [Flash the firmware](#flash-the-firmware)).
+2. Install Python 3.12 or newer from [python.org](https://www.python.org/downloads/). In the installer, tick **Add python.exe to PATH**.
+3. [Download this project as a ZIP](https://github.com/zhuxiazx-max/motor-test-stand/archive/refs/heads/main.zip) (the same as the green **Code** button > **Download ZIP**), then right-click it > **Extract All**.
+4. Open the extracted folder, and keep going until you see `README.md`, `requirements.txt` and the `tools` folder. Windows often puts one `motor-test-stand-main` folder inside another.
+5. Click the address bar of that folder window, type `cmd` and press Enter. A black command window opens, already in the right folder.
+6. Install the packages the viewer needs:
+   ```
+   python -m pip install -r requirements.txt
+   ```
 
-**The interface in a few words** (screenshot at the top of this page): a dark window with eight live tiles on top (thrust, rpm, throttle, volts, amps, watts, g/W, telemetry), two scrolling plots, and a left column with a big STOP button, throttle slider, Tare/Cal, limits and the test buttons. A scrollable box at the bottom shows the board's messages.
+**Every time:**
 
-- STOP button or the space bar stops the motor at once. The BOOT button on the board does the same. The viewer sends a heartbeat five times a second, and the firmware ramps the throttle to zero if it goes quiet for 1.5 s.
-- **Tare** with nothing on the cell. **Cal** with a known weight in grams.
-- Set the pole count (`POLES` at the top of `viewer.py`, default 12 magnets) for your motor, or RPM will be wrong.
-- The throttle cap is 30 percent until a test raises it to the test's top value. The overcurrent trip defaults to 7 A (`ilimit <A>`).
-- **Run test** runs the fixed profile and saves the result. **Compare** (`tools/compare.py`) overlays saved tests.
+1. Plug the stand into the PC with a USB **data** cable (some cables only charge).
+2. Open a command window in the project folder (step 5 above) and start the viewer:
+   ```
+   python tools/viewer.py
+   ```
+3. Plug in the ESC battery, with the propeller off the first time. Wait until the ESC has finished its start-up beeps.
 
-Serial commands (115200 baud, `h` prints the list): `t <pct>`, `s`, `sweep <from> <to> <step> <hold_ms>`, `tare`, `cal <g>`, `p <poles>`, `shunt <mohm>`, `ilimit <A>`, `max <pct>`, `dshot 300|600`, `bidir 0..3`, `ina`, `vscale <f>`.
+The viewer finds the board by itself, and a green dot with the port name (for example COM11) appears at the top left. If it finds no board, or more than one, a small window lets you wait or choose. You can also name the port: `python tools/viewer.py COM5`.
+
+**macOS and Linux:** the same commands in a terminal, with `python3` instead of `python`. On Linux install Tkinter first: `sudo apt install python3-tk`. I only tested on Windows. In the **Logs and tests** window, **Open**, **Compare selected** and **Show in folder** only work on Windows.
+
+### What is on the screen
+
+| Part of the window | What it does |
+|---|---|
+| Eight tiles on top | Live thrust (g), speed (rpm), throttle (%), voltage, current, power, efficiency (g/W) and telemetry (%). Telemetry is the share of valid RPM replies from the ESC and should be close to 100 with the motor stopped. `--` means no value yet: no INA226 found, or no thrust or power to work out the efficiency from. |
+| Two plots | Thrust and speed over the last few hundred readings |
+| **STOP** (or the space bar) | Stops the motor at once, also in the middle of a test |
+| **Throttle** slider | Runs the motor by hand, up to the top throttle |
+| **Tare**, **Cal** | Zero the load cell, and calibrate it with a known weight |
+| **Magnets** | Number of magnets in the motor bell (12 for the 0802 and 0803). If it is wrong, the RPM is wrong. |
+| **Overcurrent limit** | Cuts the motor above this current (7 A to start with, 0 = off) |
+| **Top throttle** | Highest throttle for the slider and the tests. It starts at 30 % and goes back to 30 % after every test. |
+| **Name**, **ESC PWM**, **Step** | Labels for the saved test, and the size of the throttle steps |
+| **Run test** | The automatic test with a propeller |
+| **KV test** | The same sweep for a bare motor, propeller off. Read [the limits of this number](#calibrating-the-numbers) first. |
+| **Compare saved tests** | Overlays saved tests in one plot |
+| **Logs and tests...** | Lists everything saved: open, compare, show in folder or delete |
+| **Command** | Sends a typed command to the board, for example `h` for the list |
+| Text at the bottom | Status and messages from the board |
+
+### Your first test
+
+1. Propeller off, nothing touching the load cell: press **Tare**.
+2. Put a known weight on the motor mount, type its grams next to **Cal** and press **Cal**. Take the weight off: thrust should return to about 0 g. The board remembers this, so you only repeat it after flashing with erase or changing the load cell.
+3. Drag the **Throttle** slider to a few percent. The motor should spin and the speed tile should show RPM. Press **STOP**.
+4. Unplug the battery, fit the propeller and the prop guard, and plug the battery back in.
+5. Type a **Name**, set **Top throttle** (for example 50) and press Enter.
+6. Press **Run test** and keep clear. After a 3 second countdown it measures the zero, then raises the throttle step by step, 4 seconds each, and stops by itself. Space bar or **STOP** aborts.
+7. The result is saved in `tools/tests/` as a plot (`.png`) and the numbers (`.json`). Open it from **Logs and tests...**.
+
+The viewer also records everything it receives to a `run_<date>_<time>.csv` file in `tools/`, from the moment it opens.
+
+Closing the window stops the motor. If the viewer or the USB link goes silent for 1.5 s, the board takes the throttle to zero by itself. The BOOT button on the board is an emergency stop too.
+
+### If it does not start
+
+| What you see | What to do |
+|---|---|
+| `python` is not recognized, or the Microsoft Store opens | Python is not on the PATH: run its installer again and tick **Add python.exe to PATH**, then open a new command window |
+| `No such file or directory` | The command window is in the wrong folder: repeat step 5 in the folder that contains `requirements.txt` |
+| `Missing Python package` | Run `python -m pip install -r requirements.txt`. Use `python -m pip`, not plain `pip`, which can belong to another Python. |
+| `The wrong 'serial' package is installed` | `python -m pip uninstall serial`, then `python -m pip install --force-reinstall pyserial` |
+| A long build error during the install | Your Python is probably too new for the packages: use an older one, for example 3.12 (3.12 and 3.14 installed fine here) |
+| `Cannot open COMx` | Another program holds the port (a second viewer, a serial monitor, the ESC configurator, the browser flasher). Close it. |
+| `No ESP32-C3 found` or `No serial ports found` | Try another USB cable (it must carry data) and another USB port |
+| Thrust stays at 0 g | Not calibrated yet: **Tare**, then **Cal** |
+| Speed stays at 0 while the motor spins | The ESC firmware needs [bidirectional DShot](#esc-firmware-bidirectional-dshot-is-required-for-rpm) |
+
+### Serial commands
+
+Type these in the **Command** box (or any serial terminal at 115200 baud, `h` prints the list): `t <pct>`, `s`, `sweep <from> <to> <step> <hold_ms>`, `tare`, `cal <g>`, `p <poles>`, `shunt <mohm>`, `ilimit <A>`, `max <pct>`, `dshot 300|600`, `bidir 0..3`, `ina`, `vscale <f>`.
 
 ## Safety
 
