@@ -4,6 +4,10 @@ A DIY thrust stand for tiny FPV motors (0802, 0803, 1S whoops). An ESP32-C3 read
 
 The firmware and tools are open source (GPL-3.0). Everything on the stand is off the shelf.
 
+**Watch the video:** [Don't Trust KV. I Built a Motor Test Stand to Prove It](https://youtu.be/moMjbEO4mN8)
+
+[![Watch on YouTube: Don't Trust KV. I Built a Motor Test Stand to Prove It](https://i.ytimg.com/vi/moMjbEO4mN8/maxresdefault.jpg)](https://youtu.be/moMjbEO4mN8)
+
 [![Animation: the parts fly in and the stand assembles](docs/assembly.gif)](docs/assembly.mp4)
 
 ![The viewer: dark window, eight live readout tiles, thrust and speed controls on the left](docs/viewer.png)
