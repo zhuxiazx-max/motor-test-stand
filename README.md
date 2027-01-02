@@ -82,7 +82,7 @@ The assembly animation is at the top of this page ([full video](docs/assembly.mp
 | 1 | Load cell, 1 kg, 80 x 12.7 mm bar | 1 |
 | 2 | Button-head screw M5 x 10 mm (ISO 7380) | 2 |
 | 3 | Motor (modelled: 0802, 25000KV) | 1 |
-| 4 | Motor connector (printed motor mount) | 1 |
+| 4 | Motor connector (3D printed motor mount, `cad/motor_connector.stl`) | 1 |
 | 5 | M4 screw | 2 |
 | 6 | M1.4 screw | 3 |
 | 7 | ESP32-C3 SuperMini | 1 |
@@ -100,18 +100,27 @@ The assembly animation is at the top of this page ([full video](docs/assembly.mp
 
 ![Side and top views with the main dimensions](docs/cad_drawing_views.png)
 
-### 3D printing the enclosure
+### 3D printing
 
-For speed and flexibility the boards are fixed with VHB double-sided tape, with no screws or standoffs. If you use different hardware (a different ESC, for example), you are welcome to design your own enclosure. The STL here is the one I used, and the drawing above has the dimensions to start from.
+Two parts are printed:
 
-The enclosure is [`cad/enclosure.stl`](cad/enclosure.stl) ([direct download](https://github.com/zhuxiazx-max/motor-test-stand/raw/main/cad/enclosure.stl)). The motor mount (item 4 in the parts list, the white part in the photos) is a separate printed part, and its file is not in this repo yet. If you print at PCBWay, upload the STL from here.
+| Part | File | Size |
+|---|---|---|
+| Enclosure (item 11) | [`cad/enclosure.stl`](cad/enclosure.stl) ([direct download](https://github.com/zhuxiazx-max/motor-test-stand/raw/main/cad/enclosure.stl)) | 100.6 x 45 x 41.9 mm |
+| Motor connector (item 4, the white part in the photos) | [`cad/motor_connector.stl`](cad/motor_connector.stl) ([direct download](https://github.com/zhuxiazx-max/motor-test-stand/raw/main/cad/motor_connector.stl)) | 38.4 x 17.9 x 11 mm |
+
+The motor connector bolts to the free end of the load cell and holds the motor.
+
+For speed and flexibility the boards are fixed with VHB double-sided tape, with no screws or standoffs. If you use different hardware (a different ESC, for example), you are welcome to design your own enclosure. The STL files are in millimetres, and the drawing above has the dimensions to start from.
+
+If you print at PCBWay, upload the two STL files from here.
 
 ### Where to get the boards
 
 - ESP32-C3 SuperMini: [PCBWay store](https://www.pcbway.com/project/gifts_detail/ESP32_C3_SuperMini_Development_Board_with_4MB_Flash_memory_with_pin_headers_alr_6e8629d8.html)
 - HX711 amplifier: [PCBWay store](https://www.pcbway.com/project/gifts_detail/HX711_module_24_bit_precision_AD_module_pressure_sensor.html)
 - The INA226 module, the load cell and the ESC are not in the PCBWay store (checked when this was written), buy them elsewhere.
-- The enclosure in `cad/` can be 3D printed, for example at [PCBWay](https://www.pcbway.com/rapid-prototyping/3d-printing/).
+- The two printed parts in `cad/` can be 3D printed, for example at [PCBWay](https://www.pcbway.com/rapid-prototyping/3d-printing/).
 
 **AliExpress links** (the parts I used or tested; these are affiliate links, so I may earn a small commission if you buy through them, at no extra cost to you):
 
@@ -264,7 +273,7 @@ main/            stand firmware (ESP-IDF, C)
 hx711_test/      standalone load cell test firmware
 tools/           viewer.py, compare.py, kv_test.py, plot_run.py
 tools/tests/     example results (0802 and 0803 motors, Gemfan props)
-cad/             enclosure (STL, 3D print), assembly drawing (PDF)
+cad/             enclosure and motor connector (STL, 3D print), assembly drawing (PDF)
 docs/            web flasher page, photos, renders, drawings, assembly animation, wiring picture, prebuilt firmware image
 ```
 
@@ -275,4 +284,4 @@ docs/            web flasher page, photos, renders, drawings, assembly animation
 ## License and credits
 
 - Firmware and tools (`main/`, `hx711_test/`, `tools/`): GPL-3.0, see `LICENSE` and `CREDITS.md` (the ESC passthrough follows Betaflight's `serial_4way`).
-- Enclosure, drawings and pictures (`cad/`, `docs/*.jpg`, `docs/*.png`, `docs/assembly.*`): CC BY-SA 4.0, see `cad/LICENSE.md`. The 3D models of the bought parts in the drawing (ESC, boards, load cell, motor, prop) are simplified stand-ins, not the manufacturers' files.
+- Enclosure, motor connector, drawings and pictures (`cad/`, `docs/*.jpg`, `docs/*.png`, `docs/assembly.*`): CC BY-SA 4.0, see `cad/LICENSE.md`. The 3D models of the bought parts in the drawing (ESC, boards, load cell, motor, prop) are simplified stand-ins, not the manufacturers' files.
